@@ -1,4 +1,5 @@
 import { commandSchema, makeCommand } from "@/lib/protocol";
+import { isExpired } from "@/lib/messaging";
 import { publishDeviceCommand } from "@/lib/emqx";
 import { createServiceClient } from "@/lib/supabase/server";
 import { requireDeviceRole } from "@/lib/supabase/user";
@@ -23,6 +24,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ deviceI
       body.ttlSeconds ?? 30
     );
     commandSchema.parse(command);
+
+    // Frozen contract: never publish an already-expired command (invariant #3).
+    if (isExpired(command)) return Response.json({ error: "COMMAND_EXPIRED" }, { status: 400 });
 
     if (demoMode) return Response.json({ demo: true, command }, { status: 202 });
 

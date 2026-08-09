@@ -40,7 +40,7 @@ export function makeCommand(
   type: DeviceCommand["type"],
   payload: Record<string, unknown> = {},
   requestedBy = "demo-user",
-  ttlSeconds = PROTOCOL.commandTtlSeconds,
+  ttlSeconds: number = PROTOCOL.commandTtlSeconds,
 ): DeviceCommand {
   const now = new Date();
   return {

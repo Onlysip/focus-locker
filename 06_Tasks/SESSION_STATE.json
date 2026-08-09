@@ -2,7 +2,7 @@
   "schema_version": 2,
   "project": "Adaptive Focus Locker",
   "architecture": "Next.js/Vercel + Supabase + EMQX Cloud + Wi-Fi MQTT multi-device; ESP32 authoritative",
-  "updated_at": "2026-08-09T06:20:48.018258+00:00",
+  "updated_at": "2026-08-09T06:28:25.445467+00:00",
   "gates": {
     "yd_esp32_serial_test_passed": {
       "value": true,
@@ -134,13 +134,15 @@
     },
     "S08": {
       "title": "MQTT Topic Contract and Cloud Command API",
-      "status": "pending",
+      "status": "completed",
       "prompt": "05_Prompt_Pack/Session_Prompts/S08_MQTT_Topic_Contract_and_Cloud_Command_API.md",
       "depends_on": [
         "S07"
       ],
       "requires_gates": [],
-      "track": "software"
+      "track": "software",
+      "completed_at": "2026-08-09T06:28:25.445275+00:00",
+      "evidence": "06_Tasks/Session_Reports/S08_REPORT.md"
     },
     "S09": {
       "title": "Multi-Device MQTT Simulator and Webhook Ingest",

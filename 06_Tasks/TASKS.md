@@ -18,7 +18,7 @@
 - [x] S05 — Mock Fleet and Transport Abstraction (report: 06_Tasks/Session_Reports/S05_REPORT.md)
 - [x] S06 — Session Workflow and Device State UI (report: 06_Tasks/Session_Reports/S06_REPORT.md)
 - [ ] S07 — Recommendation, Gamification and Analytics
-- [ ] S08 — MQTT Topic Contract and Cloud Command API
+- [x] S08 — MQTT Topic Contract and Cloud Command API (report: 06_Tasks/Session_Reports/S08_REPORT.md)
 - [ ] S09 — Multi-Device MQTT Simulator and Webhook Ingest
 - [ ] S10 — Software and Vercel Readiness Gate
 - [ ] S11 — YD-ESP32-23 Wi-Fi Bring-Up

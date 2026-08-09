@@ -1,2 +1,9 @@
 import { defineConfig } from "vitest/config";
-export default defineConfig({ test: { environment: "node", include: ["tests/**/*.test.ts"] } });
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL(".", import.meta.url));
+export default defineConfig({
+  resolve: { alias: { "@": root } },
+  test: { environment: "node", include: ["tests/**/*.test.ts"] },
+});
