@@ -1,0 +1,11 @@
+digraph G { rankdir=LR; graph [bgcolor="white",pad=.3]; node [shape=box,style="rounded,filled",fontname="DejaVu Sans",color="#1F6F78",fillcolor="#F4F7F9"]; edge [fontname="DejaVu Sans"];
+Cloud [label="Cloud Command Publisher"];
+Device [label="YD-ESP32-23\nDevice {deviceId}"];
+Ingest [label="Cloud Ingest"];
+Cloud -> Device [label=".../{deviceId}/command"];
+Device -> Ingest [label=".../{deviceId}/ack"];
+Device -> Ingest [label=".../{deviceId}/state"];
+Device -> Ingest [label=".../{deviceId}/event"];
+Device -> Ingest [label=".../{deviceId}/heartbeat"];
+Device -> Ingest [label=".../{deviceId}/presence (retained/LWT)"];
+}

@@ -1,0 +1,1 @@
+Review for device isolation, command authorization, secret leakage, message validation, command expiry/deduplication, offline behavior, ESP32 safety authority, Supabase RLS, EMQX ACL, and test evidence. Reject any direct browser exposure of EMQX API or service-role credentials.

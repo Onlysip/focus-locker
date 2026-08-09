@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "protocolVersion",
+    "commandId",
+    "deviceId",
+    "type",
+    "issuedAt",
+    "expiresAt",
+    "requestedBy",
+    "payload"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "const": "1.0"
+    },
+    "commandId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "deviceId": {
+      "type": "string",
+      "minLength": 3
+    },
+    "type": {
+      "enum": [
+        "GET_STATUS",
+        "START_SESSION",
+        "UNLOCK",
+        "EMERGENCY_UNLOCK"
+      ]
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "requestedBy": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

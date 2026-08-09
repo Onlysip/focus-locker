@@ -1,0 +1,8 @@
+digraph G { rankdir=LR; graph [bgcolor="white",pad=.3,nodesep=.25]; node [shape=box,style="rounded,filled",fontname="DejaVu Sans",color="#1F6F78"];
+S [label="S01-S10\nNext.js + Multi-device Mock + Cloud Contract",fillcolor="#E8F3FF"];
+W [label="S11\nESP32 Wi-Fi Test\n(no servo power required)",fillcolor="#E9F8EF"];
+P [label="S12-S16\nPCA9685 + SG90 + Mechanical Lock + State Machine",fillcolor="#FFF4D6"];
+M [label="S17-S18\nMQTT TLS + EMQX/Vercel/Supabase",fillcolor="#F5EAFE"];
+F [label="S19-S20\nSecurity, endurance, deployment, demo",fillcolor="#FCE8E6"];
+S->W->P->M->F;
+}

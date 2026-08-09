@@ -1,0 +1,13 @@
+digraph G { rankdir=TB; graph [bgcolor="white",pad=.25]; node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fillcolor="#F5F7F9",color="#1F6F78"]; edge [fontname="DejaVu Sans"];
+A [label="Select device in Dashboard"];
+B [label="POST /api/devices/{id}/commands"];
+C [label="Authorization + ownership check"];
+D [label="Publish commandId to EMQX"];
+E [label="Only target ESP32 receives command"];
+F [label="ESP32 validates state + expiry"];
+G [label="ACK + state + event"];
+H [label="EMQX webhook to Vercel"];
+I [label="Supabase device_state / events / sessions"];
+J [label="Realtime update to all authorized browsers"];
+A->B->C->D->E->F->G->H->I->J;
+}

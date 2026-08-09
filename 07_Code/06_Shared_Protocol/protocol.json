@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "topicPrefix": "afl/v1/devices",
+  "topics": [
+    "command",
+    "ack",
+    "state",
+    "event",
+    "heartbeat",
+    "presence"
+  ],
+  "durations": [
+    25,
+    35,
+    45,
+    60
+  ],
+  "minimumMinutes": 25,
+  "commandTtlSeconds": 30
+}

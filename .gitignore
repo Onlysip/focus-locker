@@ -1,0 +1,32 @@
+# AI runtime
+.ai_runtime/*
+!.ai_runtime/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.npm/
+
+# PlatformIO build artifacts
+.pio/
+
+# Env files — NEVER commit real secrets (only .env.example is tracked)
+.env*
+!.env.example
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

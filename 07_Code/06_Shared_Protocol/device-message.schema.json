@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "protocolVersion",
+    "deviceId",
+    "messageId",
+    "type",
+    "sentAt",
+    "payload"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "const": "1.0"
+    },
+    "deviceId": {
+      "type": "string"
+    },
+    "messageId": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "ACK",
+        "STATE",
+        "EVENT",
+        "HEARTBEAT",
+        "PRESENCE",
+        "ERROR"
+      ]
+    },
+    "sentAt": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

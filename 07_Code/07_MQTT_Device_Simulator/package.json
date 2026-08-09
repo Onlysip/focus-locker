@@ -1,0 +1,11 @@
+{
+  "name": "afl-mqtt-device-simulator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node simulator.mjs"
+  },
+  "dependencies": {
+    "mqtt": "^5.14.0"
+  }
+}

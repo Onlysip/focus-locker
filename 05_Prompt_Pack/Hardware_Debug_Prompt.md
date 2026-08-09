@@ -1,0 +1,1 @@
+Diagnose only the failing hardware layer. Preserve the approved YD-ESP32-23 GPIO mapping, PCA9685 VCC/V+ separation, external regulated 5 V rail, common GND, and SG90 safe calibration. Do not change cloud contracts to hide a hardware failure.

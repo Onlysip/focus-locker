@@ -1,0 +1,2 @@
+import {describe,it,expect} from "vitest";import {makeCommand,commandSchema,topic} from "../lib/protocol";
+describe("protocol",()=>{it("creates scoped command",()=>{const c=makeCommand("afl-a1b2c3","GET_STATUS");expect(commandSchema.parse(c).deviceId).toBe("afl-a1b2c3");expect(topic(c.deviceId,"command")).toBe("afl/v1/devices/afl-a1b2c3/command")});it("rejects invalid device",()=>{const c=makeCommand("x","GET_STATUS");expect(()=>commandSchema.parse(c)).toThrow()})});

@@ -1,0 +1,279 @@
+{
+  "schema_version": 2,
+  "project": "Adaptive Focus Locker",
+  "architecture": "Next.js/Vercel + Supabase + EMQX Cloud + Wi-Fi MQTT multi-device; ESP32 authoritative",
+  "updated_at": "2026-08-09T06:20:48.018258+00:00",
+  "gates": {
+    "yd_esp32_serial_test_passed": {
+      "value": true,
+      "evidence": "Completed before this revision."
+    },
+    "software_cloud_gate_passed": {
+      "value": false,
+      "evidence": null
+    },
+    "supabase_configured": {
+      "value": false,
+      "evidence": null
+    },
+    "emqx_cloud_configured": {
+      "value": false,
+      "evidence": null
+    },
+    "vercel_preview_deployed": {
+      "value": false,
+      "evidence": null
+    },
+    "esp32_wifi_connected": {
+      "value": false,
+      "evidence": null
+    },
+    "external_5v_verified": {
+      "value": false,
+      "evidence": null
+    },
+    "pca9685_i2c_detected": {
+      "value": false,
+      "evidence": null
+    },
+    "sg90_safe_calibration_passed": {
+      "value": false,
+      "evidence": null
+    },
+    "mqtt_device_online": {
+      "value": false,
+      "evidence": null
+    },
+    "multi_device_e2e_passed": {
+      "value": false,
+      "evidence": null
+    }
+  },
+  "sessions": {
+    "S01": {
+      "title": "Cloud-First Architecture and Repository Baseline",
+      "status": "completed",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S01_Cloud-First_Architecture_and_Repository_Baseline.md",
+      "depends_on": [],
+      "requires_gates": [],
+      "track": "software",
+      "completed_at": "2026-08-09T05:45:58.675702+00:00",
+      "evidence": "06_Tasks/Session_Reports/S01_REPORT.md"
+    },
+    "S02": {
+      "title": "Next.js 16 App Router and TypeScript Baseline",
+      "status": "completed",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S02_Next.js_16_App_Router_and_TypeScript_Baseline.md",
+      "depends_on": [
+        "S01"
+      ],
+      "requires_gates": [],
+      "track": "software",
+      "completed_at": "2026-08-09T05:51:07.768007+00:00",
+      "evidence": "06_Tasks/Session_Reports/S02_REPORT.md"
+    },
+    "S03": {
+      "title": "Supabase Auth, Database and Device Registry",
+      "status": "completed",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S03_Supabase_Auth_Database_and_Device_Registry.md",
+      "depends_on": [
+        "S02"
+      ],
+      "requires_gates": [],
+      "track": "software",
+      "completed_at": "2026-08-09T05:56:49.523564+00:00",
+      "evidence": "06_Tasks/Session_Reports/S03_REPORT.md"
+    },
+    "S04": {
+      "title": "Multi-Device Dashboard Shell",
+      "status": "completed",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S04_Multi-Device_Dashboard_Shell.md",
+      "depends_on": [
+        "S03"
+      ],
+      "requires_gates": [],
+      "track": "software",
+      "completed_at": "2026-08-09T06:00:28.426335+00:00",
+      "evidence": "06_Tasks/Session_Reports/S04_REPORT.md"
+    },
+    "S05": {
+      "title": "Mock Fleet and Transport Abstraction",
+      "status": "completed",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S05_Mock_Fleet_and_Transport_Abstraction.md",
+      "depends_on": [
+        "S04"
+      ],
+      "requires_gates": [],
+      "track": "software",
+      "completed_at": "2026-08-09T06:08:26.010955+00:00",
+      "evidence": "06_Tasks/Session_Reports/S05_REPORT.md"
+    },
+    "S06": {
+      "title": "Session Workflow and Device State UI",
+      "status": "completed",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S06_Session_Workflow_and_Device_State_UI.md",
+      "depends_on": [
+        "S05"
+      ],
+      "requires_gates": [],
+      "track": "software",
+      "completed_at": "2026-08-09T06:14:17.703516+00:00",
+      "evidence": "06_Tasks/Session_Reports/S06_REPORT.md"
+    },
+    "S07": {
+      "title": "Recommendation, Gamification and Analytics",
+      "status": "completed",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S07_Recommendation_Gamification_and_Analytics.md",
+      "depends_on": [
+        "S06"
+      ],
+      "requires_gates": [],
+      "track": "software",
+      "completed_at": "2026-08-09T06:20:48.017883+00:00",
+      "evidence": "06_Tasks/Session_Reports/S07_REPORT.md"
+    },
+    "S08": {
+      "title": "MQTT Topic Contract and Cloud Command API",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S08_MQTT_Topic_Contract_and_Cloud_Command_API.md",
+      "depends_on": [
+        "S07"
+      ],
+      "requires_gates": [],
+      "track": "software"
+    },
+    "S09": {
+      "title": "Multi-Device MQTT Simulator and Webhook Ingest",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S09_Multi-Device_MQTT_Simulator_and_Webhook_Ingest.md",
+      "depends_on": [
+        "S08"
+      ],
+      "requires_gates": [],
+      "track": "software"
+    },
+    "S10": {
+      "title": "Software and Vercel Readiness Gate",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S10_Software_and_Vercel_Readiness_Gate.md",
+      "depends_on": [
+        "S09"
+      ],
+      "requires_gates": [],
+      "track": "software"
+    },
+    "S11": {
+      "title": "YD-ESP32-23 Wi-Fi Bring-Up",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S11_YD-ESP32-23_Wi-Fi_Bring-Up.md",
+      "depends_on": [],
+      "requires_gates": [
+        "yd_esp32_serial_test_passed"
+      ],
+      "track": "wifi"
+    },
+    "S12": {
+      "title": "PCA9685 Power and I2C Bring-Up",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S12_PCA9685_Power_and_I2C_Bring-Up.md",
+      "depends_on": [
+        "S11"
+      ],
+      "requires_gates": [
+        "external_5v_verified"
+      ],
+      "track": "hardware"
+    },
+    "S13": {
+      "title": "SG90 Safe Calibration",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S13_SG90_Safe_Calibration.md",
+      "depends_on": [
+        "S12"
+      ],
+      "requires_gates": [
+        "pca9685_i2c_detected"
+      ],
+      "track": "hardware"
+    },
+    "S14": {
+      "title": "Mechanical Servo Lock Prototype",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S14_Mechanical_Servo_Lock_Prototype.md",
+      "depends_on": [
+        "S13"
+      ],
+      "requires_gates": [
+        "sg90_safe_calibration_passed"
+      ],
+      "track": "hardware"
+    },
+    "S15": {
+      "title": "Lid Sensor, Buttons, LED and Buzzer",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S15_Lid_Sensor_Buttons_LED_and_Buzzer.md",
+      "depends_on": [
+        "S14"
+      ],
+      "requires_gates": [],
+      "track": "hardware"
+    },
+    "S16": {
+      "title": "ESP32 Authoritative State Machine and Persistence",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S16_ESP32_Authoritative_State_Machine_and_Persistence.md",
+      "depends_on": [
+        "S15"
+      ],
+      "requires_gates": [],
+      "track": "hardware"
+    },
+    "S17": {
+      "title": "ESP32 MQTT/TLS Client, LWT and Heartbeat",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S17_ESP32_MQTT_TLS_Client_LWT_and_Heartbeat.md",
+      "depends_on": [
+        "S10",
+        "S16"
+      ],
+      "requires_gates": [
+        "esp32_wifi_connected"
+      ],
+      "track": "integration"
+    },
+    "S18": {
+      "title": "Vercel, EMQX Webhook and Supabase Integration",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S18_Vercel_EMQX_Webhook_and_Supabase_Integration.md",
+      "depends_on": [
+        "S17"
+      ],
+      "requires_gates": [
+        "mqtt_device_online"
+      ],
+      "track": "integration"
+    },
+    "S19": {
+      "title": "Multi-Device Security, Failure and Endurance",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S19_Multi-Device_Security_Failure_and_Endurance.md",
+      "depends_on": [
+        "S18"
+      ],
+      "requires_gates": [],
+      "track": "integration"
+    },
+    "S20": {
+      "title": "Production Deployment and Final Demonstration",
+      "status": "pending",
+      "prompt": "05_Prompt_Pack/Session_Prompts/S20_Production_Deployment_and_Final_Demonstration.md",
+      "depends_on": [
+        "S19"
+      ],
+      "requires_gates": [
+        "multi_device_e2e_passed"
+      ],
+      "track": "integration"
+    }
+  }
+}

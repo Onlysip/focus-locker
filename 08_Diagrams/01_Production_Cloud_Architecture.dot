@@ -1,0 +1,16 @@
+digraph G { rankdir=LR; graph [bgcolor="white",pad=.3,nodesep=.35,ranksep=.65]; node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fillcolor="#F4F7F9",color="#1F6F78"]; edge [fontname="DejaVu Sans",color="#455A64"];
+User [label="User Browser\nNext.js Dashboard"];
+Vercel [label="Vercel\nNext.js Route Handlers",fillcolor="#E8F3FF"];
+Supabase [label="Supabase\nAuth + Postgres + Realtime",fillcolor="#E9F8EF"];
+EMQX [label="EMQX Cloud\nMQTT/TLS Broker",fillcolor="#FFF4D6"];
+D1 [label="Locker A\nYD-ESP32-23"];
+D2 [label="Locker B\nYD-ESP32-23"];
+Dn [label="Locker N\nYD-ESP32-23"];
+User -> Vercel [label="HTTPS commands"];
+Vercel -> EMQX [label="REST publish"];
+EMQX -> {D1 D2 Dn} [label="MQTT commands"];
+{D1 D2 Dn} -> EMQX [label="state/event/heartbeat"];
+EMQX -> Vercel [label="HTTPS webhook"];
+Vercel -> Supabase [label="persist"];
+Supabase -> User [label="Realtime"];
+}
