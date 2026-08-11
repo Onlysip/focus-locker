@@ -69,7 +69,7 @@ describe("stats, streaks and badges", () => {
       mk({ selectedMinutes: 45, focusScore: 4, startedAt: day(4) }), // gap -> not in streak
       mk({ selectedMinutes: 45, focusScore: 5, startedAt: day(6) }),
     ];
-    const s = computeStats(history);
+    const s = computeStats(history, now);
     expect(s.total).toBe(5);
     expect(s.completed).toBe(5);
     expect(s.completionRate).toBe(1);

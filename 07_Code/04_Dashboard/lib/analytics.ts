@@ -84,13 +84,13 @@ function awardBadges(s: Pick<Stats, "completed" | "focusMinutes" | "currentStrea
 }
 
 /** Per-device (pre-filter rows) or overall stats from a FocusSession history. */
-export function computeStats(history: FocusSession[]): Stats {
+export function computeStats(history: FocusSession[], now: number = Date.now()): Stats {
   const total = history.length;
   const completedSessions = history.filter((s) => s.completed);
   const completed = completedSessions.length;
   const completionRate = total ? completed / total : 0;
   const focusMinutes = completedSessions.reduce((a, s) => a + s.selectedMinutes, 0);
   const xp = completedSessions.reduce((a, s) => a + s.selectedMinutes * 2 + s.focusScore, 0);
-  const currentStreak = computeStreak(completedSessions);
+  const currentStreak = computeStreak(completedSessions, now);
   return { total, completed, completionRate, focusMinutes, currentStreak, xp, badges: awardBadges({ completed, focusMinutes, currentStreak }) };
 }
