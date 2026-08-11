@@ -2,7 +2,7 @@
   "schema_version": 2,
   "project": "Adaptive Focus Locker",
   "architecture": "Next.js/Vercel + Supabase + EMQX Cloud + Wi-Fi MQTT multi-device; ESP32 authoritative",
-  "updated_at": "2026-08-11T06:10:11.626968+00:00",
+  "updated_at": "2026-08-11T06:45:08.862631+00:00",
   "gates": {
     "yd_esp32_serial_test_passed": {
       "value": true,
@@ -170,13 +170,15 @@
     },
     "S11": {
       "title": "YD-ESP32-23 Wi-Fi Bring-Up",
-      "status": "pending",
+      "status": "in_progress",
       "prompt": "05_Prompt_Pack/Session_Prompts/S11_YD-ESP32-23_Wi-Fi_Bring-Up.md",
       "depends_on": [],
       "requires_gates": [
         "yd_esp32_serial_test_passed"
       ],
-      "track": "wifi"
+      "track": "wifi",
+      "started_at": "2026-08-11T06:45:08.862415+00:00",
+      "evidence": "07_Code/01_Arduino_Quick_Tests/08_S11_WiFi_NTP_Reconnect_Test/README.md"
     },
     "S12": {
       "title": "PCA9685 Power and I2C Bring-Up",
