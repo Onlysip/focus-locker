@@ -6,7 +6,7 @@
 - [ ] PCA9685 I2C detected.
 - [ ] SG90 calibrated.
 - [ ] Next.js software/cloud gate passed.
-- [ ] ESP32 Wi-Fi connected.
+- [x] ESP32 Wi-Fi connected. (S11: 06_Tasks/Session_Reports/S11_serial_log.txt)
 - [ ] MQTT device online.
 - [ ] Multi-device E2E passed.
 

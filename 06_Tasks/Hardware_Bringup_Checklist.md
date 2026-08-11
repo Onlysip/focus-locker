@@ -1,7 +1,7 @@
 # Hardware Bring-Up Checklist
 
 - [x] YD-ESP32-23 Serial baseline.
-- [ ] YD-ESP32-23 Wi-Fi connection test.
+- [x] YD-ESP32-23 Wi-Fi connection test. (S11: IP 192.168.210.195, RSSI -54 dBm — 06_Tasks/Session_Reports/S11_serial_log.txt)
 - [ ] NTP time and reconnect test.
 - [ ] External 5 V measurement.
 - [ ] PCA9685 logic/power/common-ground check.
