@@ -1,1 +1,50 @@
-import mqtt from "mqtt";const count=Number(process.env.DEVICE_COUNT??3);const ids=Array.from({length:count},(_,i)=>`sim-${String(i+1).padStart(3,"0")}`);for(const id of ids){const c=mqtt.connect(process.env.MQTT_URL,{username:process.env.MQTT_USERNAME,password:process.env.MQTT_PASSWORD,clientId:`afl-${id}`});const base=`afl/v1/devices/${id}/`;c.on("connect",()=>{c.subscribe(base+"command");c.publish(base+"presence",JSON.stringify({online:true,deviceId:id}),{retain:true});setInterval(()=>c.publish(base+"heartbeat",JSON.stringify({deviceId:id,state:"CLOSED_READY",rssi:-40-Math.floor(Math.random()*30),time:new Date().toISOString()})),15000)});c.on("message",(_t,p)=>{const cmd=JSON.parse(p.toString());c.publish(base+"ack",JSON.stringify({deviceId:id,type:"ACK",payload:{commandId:cmd.commandId,status:"ACCEPTED"}}));c.publish(base+"state",JSON.stringify({deviceId:id,type:"STATE",payload:{state:cmd.type==="START_SESSION"?"LOCKED_COUNTDOWN":"CLOSED_READY",remainingSeconds:cmd.payload?.minutes??0}}),{retain:true})})}
+import mqtt from "mqtt";
+import { SimFleet, PROTOCOL } from "./fleet.mjs";
+
+// Multi-device MQTT simulator. Each device connects with its own credentials,
+// subscribes to its own command topic, and delegates command handling to the
+// shared SimFleet (per-device isolated state). Emits contract-compliant
+// presence/heartbeat/ack/state messages on the device's own topic namespace.
+//
+// Configure via .env: MQTT_URL, MQTT_USERNAME, MQTT_PASSWORD, DEVICE_COUNT.
+
+const count = Number(process.env.DEVICE_COUNT ?? 3);
+const ids = Array.from({ length: count }, (_, i) => `sim-${String(i + 1).padStart(3, "0")}`);
+const fleet = new SimFleet(ids);
+
+for (const id of ids) {
+  const client = mqtt.connect(process.env.MQTT_URL, {
+    username: process.env.MQTT_USERNAME,
+    password: process.env.MQTT_PASSWORD,
+    clientId: `afl-${id}`,
+  });
+  const commandTopic = fleet.topicFor(id, "command");
+
+  client.on("connect", () => {
+    client.subscribe(commandTopic);
+    client.publish(
+      fleet.topicFor(id, "presence"),
+      JSON.stringify(fleet.message(id, "PRESENCE", { online: true })),
+      { retain: true },
+    );
+    setInterval(() => {
+      client.publish(
+        fleet.topicFor(id, "heartbeat"),
+        JSON.stringify(fleet.message(id, "HEARTBEAT", {
+          state: fleet.stateOf(id).state,
+          rssi: -40 - Math.floor(Math.random() * 30),
+        })),
+      );
+    }, 15000);
+  });
+
+  client.on("message", (_topic, payload) => {
+    const command = JSON.parse(payload.toString());
+    // SimFleet mutates only the target device and returns contract-compliant ACK/STATE.
+    const { ack, state } = fleet.handleCommand(command);
+    client.publish(fleet.topicFor(id, "ack"), JSON.stringify(ack), { qos: 1 });
+    client.publish(fleet.topicFor(id, "state"), JSON.stringify(state), { retain: true });
+  });
+}
+
+console.log(`[afl-simulator] ${ids.length} devices online: ${ids.join(", ")} (${PROTOCOL.topicPrefix}/...)`);

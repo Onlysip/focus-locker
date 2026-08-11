@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node simulator.mjs"
+    "start": "node simulator.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "mqtt": "^5.14.0"

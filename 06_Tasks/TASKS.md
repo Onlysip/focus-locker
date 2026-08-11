@@ -19,7 +19,7 @@
 - [x] S06 — Session Workflow and Device State UI (report: 06_Tasks/Session_Reports/S06_REPORT.md)
 - [x] S07 — Recommendation, Gamification and Analytics (report: 06_Tasks/Session_Reports/S07_REPORT.md)
 - [x] S08 — MQTT Topic Contract and Cloud Command API (report: 06_Tasks/Session_Reports/S08_REPORT.md)
-- [ ] S09 — Multi-Device MQTT Simulator and Webhook Ingest
+- [x] S09 — Multi-Device MQTT Simulator and Webhook Ingest (report: 06_Tasks/Session_Reports/S09_REPORT.md)
 - [ ] S10 — Software and Vercel Readiness Gate
 - [ ] S11 — YD-ESP32-23 Wi-Fi Bring-Up
 - [ ] S12 — PCA9685 Power and I2C Bring-Up

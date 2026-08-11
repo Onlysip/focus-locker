@@ -12,7 +12,8 @@
       "Bash(git check-ignore *)",
       "Bash(git add *)",
       "Bash(grep -E \"node_modules/|\\\\.next/|\\\\.env\\\\.local|\\\\.env$|SUPABASE_SERVICE_ROLE|EMQX_API_SECRET|EMQX_API_KEY=\")",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Bash(node --test)"
     ]
   }
 }
